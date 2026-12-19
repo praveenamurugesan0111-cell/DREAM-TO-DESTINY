@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream to Destiny</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5ff;color:#20234a}
+header{background:#25265e;color:white;padding:24px;text-align:center}
+nav{background:#41438a;padding:12px;text-align:center;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+nav button{background:transparent;color:white;margin:0}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:15px;margin:15px 0;box-shadow:0 3px 12px #ddd}
+h2{color:#41438a}
+input,select{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#5556bd;color:white;padding:12px 20px;border:0;border-radius:8px;cursor:pointer;margin:5px;font-size:15px}
+button:hover{background:#292b75}
+.stat{display:inline-block;background:#eeeefe;padding:15px;margin:5px;border-radius:10px;min-width:145px}
+.page{display:none}
+#home{display:block}
+.bar{background:#ddd;height:18px;border-radius:20px;overflow:hidden}
+#progress,#dreamprogress{background:#48b88a;height:100%;width:0%;transition:width .3s}
+footer{text-align:center;padding:20px;color:#777}
+.small{color:#666;font-size:13px}
+.message{margin-top:12px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#e8e9ff,#f8eaff);padding:25px;border-radius:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌟 DREAM TO DESTINY</h1>
+  <p>Manage Money. Overcome Challenges. Achieve Dreams.</p>
+</header>
+<nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('register')">Start Game</button>
+  <button onclick="show('dashboard')">Dashboard</button>
+  <button onclick="show('budget')">Budget</button>
+  <button onclick="show('situations')">Challenges</button>
+  <button onclick="show('dream')">My Dream</button>
+</nav>
+
+<main class="container">
+<section id="home" class="page">
+  <div class="card hero">
+    <h2>Welcome to your life journey!</h2>
+    <p>Can you manage a family's income, face unexpected situations and still achieve your dream?</p>
+    <h3>🎯 Your mission</h3>
+    <p>Make thoughtful spending decisions, save virtual money and work towards your future goal.</p>
+    <button onclick="show('register')">Start Your Journey →</button>
+  </div>
+  <div class="card">
+    <h2>How to play</h2>
+    <ol>
+      <li>Create a player using a nickname.</li>
+      <li>Choose a dream and a sample monthly family income.</li>
+      <li>Plan your expenses and savings.</li>
+      <li>Face everyday life situations and make choices.</li>
+      <li>Track your progress towards your dream.</li>
+    </ol>
+    <p class="small">This is an educational simulation. All amounts are virtual and do not represent real bank money.</p>
+  </div>
+</section>
+
+<section id="register" class="page">
+  <div class="card">
+    <h2>Create Your Player</h2>
+    <label for="player">Player nickname</label>
+    <input id="player" placeholder="Enter a nickname" maxlength="24">
+    <label for="goal">Choose your dream</label>
+    <select id="goal">
+      <option>Doctor</option><option>Engineer</option><option>Entrepreneur</option>
+      <option>Teacher</option><option>Artist</option><option>Scientist</option>
+    </select>
+    <label for="income">Sample monthly family income</label>
+    <select id="income">
+      <option value="30000">₹30,000</option>
+      <option value="50000">₹50,000</option>
+      <option value="75000">₹75,000</option>
+      <option value="100000" selected>₹1,00,000</option>
+    </select>
+    <button onclick="startGame()">Create My Journey</button>
+    <p class="small">Use a nickname only. Do not enter personal or bank information.</p>
+  </div>
+</section>
+
+<section id="dashboard" class="page">
+  <div class="card">
+    <h2>Hello, <span id="name">Player</span>! 👋</h2>
+    <p>Your dream: <b id="mygoal">Not selected</b></p>
+    <div class="stat">Monthly Income<br><b id="money">₹0</b></div>
+    <div class="stat">Available Balance<br><b id="balance">₹0</b></div>
+    <div class="stat">Total Savings<br><b id="saved">₹0</b></div>
+    <h3>Your financial journey</h3>
+    <div class="bar"><div id="progress"></div></div>
+    <p id="percent">0% of your sample target achieved</p>
+    <button onclick="show('budget')">Manage Budget</button>
+    <button onclick="show('situations')">Face a Challenge</button>
+  </div>
+</section>
+
+<section id="budget" class="page">
+  <div class="card">
+    <h2>💰 Monthly Budget</h2>
+    <p>Available money: <b id="available">₹0</b></p>
+    <label for="expense">Monthly expenses (₹)</label>
+    <input type="number" id="expense" min="0" placeholder="Enter total expenses">
+    <label for="saving">Amount to save (₹)</label>
+    <input type="number" id="saving" min="0" placeholder="Enter savings amount">
+    <button onclick="updateBudget()">Submit Budget</button>
+    <p id="budgetmsg" class="message"></p>
+    <button onclick="show('dashboard')">Back to Dashboard</button>
+  </div>
+</section>
+
+<section id="situations" class="page">
+  <div class="card">
+    <h2>⚡ Life Challenges</h2>
+    <p id="challenge">Choose “Next Situation” to receive a challenge.</p>
+    <p id="description">Think about your priorities before choosing.</p>
+    <button id="optionA" onclick="choose(0)">Option A</button>
+    <button id="optionB" onclick="choose(1)">Option B</button>
+    <p id="result" class="message"></p>
+    <button onclick="newChallenge()">Next Situation</button>
+    <button onclick="show('dashboard')">Dashboard</button>
+  </div>
+</section>
+
+<section id="dream" class="page">
+  <div class="card">
+    <h2>🌈 My Dream</h2>
+    <h3 id="dreamname">Your dream</h3>
+    <p>Sample savings target: ₹50,000</p>
+    <h2 id="dreamamount">₹0</h2>
+    <div class="bar"><div id="dreamprogress"></div></div>
+    <p id="dreamstatus">Start saving to make progress!</p>
+    <button onclick="show('dashboard')">Back to Dashboard</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Dream to Destiny | Financial Learning Game</p>
+  <p class="small">Prototype only · Virtual money · No real financial transactions</p>
+</footer>
+
+<script>
+let income=0, balance=0, savings=0, goal="", current=-1, answered=false;
+const target=50000;
+const challenges=[
+  {title:"An unexpected school or study expense appears.",a:"Use money for the essential study item.",b:"Buy extra non-essential items.",change:[-500,-1500]},
+  {title:"Your friend invites you to an expensive outing.",a:"Choose a low-cost activity and save the rest.",b:"Spend more on the outing.",change:[0,-1000]},
+  {title:"A household item needs repair this month.",a:"Set aside money for the necessary repair.",b:"Ignore the need and spend elsewhere.",change:[-700,0]},
+  {title:"You receive a small virtual bonus.",a:"Put the bonus into savings.",b:"Spend the bonus now.",change:[1000,0]},
+  {title:"You need learning materials for your future career.",a:"Buy only the important materials.",b:"Buy several items you do not need.",change:[-400,-1200]}
+];
+
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="block";
+  if(id==="dashboard") refresh();
+  if(id==="budget") document.getElementById("available").textContent=money(balance);
+  if(id==="dream") refreshDream();
+}
+function money(n){return "₹"+Number(n).toLocaleString("en-IN");}
+function startGame(){
+  const player=document.getElementById("player").value.trim();
+  if(!player){alert("Please enter a player nickname.");return;}
+  income=Number(document.getElementById("income").value);
+  balance=income; savings=0; goal=document.getElementById("goal").value;
+  document.getElementById("name").textContent=player;
+  document.getElementById("mygoal").textContent=goal;
+  document.getElementById("dreamname").textContent=goal;
+  document.getElementById("expense").value="";
+  document.getElementById("saving").value="";
+  document.getElementById("budgetmsg").textContent="";
+  show("dashboard");
+}
+function refresh(){
+  document.getElementById("money").textContent=money(income);
+  document.getElementById("balance").textContent=money(balance);
+  document.getElementById("saved").textContent=money(savings);
+  const pct=Math.min(100,savings/target*100);
+  document.getElementById("progress").style.width=pct+"%";
+  document.getElementById("percent").textContent=Math.floor(pct)+"% of your sample target achieved";
+}
+function updateBudget(){
+  const e=Number(document.getElementById("expense").value);
+  const s=Number(document.getElementById("saving").value);
+  if(document.getElementById("expense").value==="" || document.getElementById("saving").value===""){
+    document.getElementById("budgetmsg").textContent="Please enter both amounts.";return;
+  }
+  if(e<0 || s<0 || e+s>balance){
+    document.getElementById("budgetmsg").textContent="Invalid budget. Expenses and savings cannot exceed your available balance.";return;
+  }
+  balance-=e+s; savings+=s;
+  document.getElementById("budgetmsg").textContent="Budget submitted! Remaining balance: "+money(balance);
+  refresh();
+}
+function newChallenge(){
+  current=Math.floor(Math.random()*challenges.length); answered=false;
+  const c=challenges[current];
+  document.getElementById("challenge").textContent="Situation "+(current+1);
+  document.getElementById("description").textContent=c.title;
+  document.getElementById("optionA").textContent=c.a;
+  document.getElementById("optionB").textContent=c.b;
+  document.getElementById("result").textContent="";
+}
+function choose(option){
+  if(current<0){newChallenge();return;}
+  if(answered){document.getElementById("result").textContent="Choose Next Situation to continue.";return;}
+  const change=challenges[current].change[option];
+  if(balance+change<0){
+    document.getElementById("result").textContent="Not enough available money. Consider your budget first.";return;
+  }
+  balance+=change;
+  if(change>0)savings+=change;
+  answered=true;
+  document.getElementById("result").textContent="Your choice changed your available balance by "+money(change)+". Think about how your decision affects your goal.";
+  refresh();
+}
+function refreshDream(){
+  const pct=Math.min(100,savings/target*100);
+  document.getElementById("dreamamount").textContent=money(savings);
+  document.getElementById("dreamprogress").style.width=pct+"%";
+  document.getElementById("dreamstatus").textContent=pct>=100?"Congratulations! You reached the sample savings target!":"Keep planning and saving. Every thoughtful decision helps!";
+}
+newChallenge();
+</script>
+</body>
+</html>
